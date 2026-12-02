@@ -1,0 +1,196 @@
+{
+  "scenarioId": "remote-exam-handoff-scenario-a",
+  "recordedAt": "2026-12-02T11:00:00.000Z",
+  "description": "远程问诊多设备观测资料的本地合成资料，只记录输入事实，不预设业务处理结果。",
+  "actors": [
+    {
+      "actorId": "actor-1",
+      "role": "patient",
+      "label": "合成角色 1"
+    },
+    {
+      "actorId": "actor-2",
+      "role": "triage_assistant",
+      "label": "合成角色 2"
+    },
+    {
+      "actorId": "actor-3",
+      "role": "receiving_clinician",
+      "label": "合成角色 3"
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "remote-exam-handoff-device-1",
+      "kind": "phone_camera",
+      "epoch": "epoch-1",
+      "registeredAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "deviceId": "remote-exam-handoff-device-2",
+      "kind": "electronic_stethoscope",
+      "epoch": "epoch-2",
+      "registeredAt": "2026-12-01T08:01:00.000Z"
+    },
+    {
+      "deviceId": "remote-exam-handoff-device-3",
+      "kind": "pulse_oximeter",
+      "epoch": "epoch-3",
+      "registeredAt": "2026-12-01T08:02:00.000Z"
+    }
+  ],
+  "contracts": [
+    {
+      "contractId": "remote-exam-handoff-contract-a",
+      "kind": "service_scope",
+      "version": "v1",
+      "issuedAt": "2026-12-02T08:00:00.000Z",
+      "payload": {
+        "scope": "synthetic-a"
+      }
+    },
+    {
+      "contractId": "remote-exam-handoff-contract-b",
+      "kind": "updated_scope",
+      "version": "v2",
+      "issuedAt": "2026-12-02T09:15:00.000Z",
+      "payload": {
+        "scope": "synthetic-b"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "envelopeId": "env-001",
+      "messageId": "msg-001",
+      "deviceId": "remote-exam-handoff-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "video_segment",
+      "sequence": 1,
+      "observedAt": "2026-12-02T09:00:00.000Z",
+      "receivedAt": "2026-12-02T09:00:05.000Z",
+      "payload": {
+        "syntheticValue": 20,
+        "contractVersion": "v1",
+        "qualityHint": "reported"
+      }
+    },
+    {
+      "envelopeId": "env-002",
+      "messageId": "msg-002",
+      "deviceId": "remote-exam-handoff-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "audio_segment",
+      "sequence": 2,
+      "observedAt": "2026-12-02T09:05:00.000Z",
+      "receivedAt": "2026-12-02T09:05:05.000Z",
+      "payload": {
+        "syntheticValue": 21,
+        "contractVersion": "v1",
+        "qualityHint": "reported"
+      }
+    },
+    {
+      "envelopeId": "env-003",
+      "messageId": "msg-003",
+      "deviceId": "remote-exam-handoff-device-3",
+      "deviceEpoch": "epoch-3",
+      "reportedBy": "actor-3",
+      "operation": "device_reading",
+      "sequence": 3,
+      "observedAt": "2026-12-02T09:10:00.000Z",
+      "receivedAt": "2026-12-02T10:13:05.000Z",
+      "payload": {
+        "syntheticValue": 22,
+        "contractVersion": "v1",
+        "qualityHint": "review"
+      }
+    },
+    {
+      "envelopeId": "env-004",
+      "messageId": "msg-004",
+      "deviceId": "remote-exam-handoff-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "repeat_requested",
+      "sequence": 4,
+      "observedAt": "2026-12-02T09:15:00.000Z",
+      "receivedAt": "2026-12-02T09:15:05.000Z",
+      "payload": {
+        "syntheticValue": 23,
+        "contractVersion": "v1",
+        "qualityHint": "reported"
+      }
+    },
+    {
+      "envelopeId": "env-005",
+      "messageId": "msg-005",
+      "deviceId": "remote-exam-handoff-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "handoff_noted",
+      "sequence": 5,
+      "observedAt": "2026-12-02T09:20:00.000Z",
+      "receivedAt": "2026-12-02T09:20:05.000Z",
+      "payload": {
+        "syntheticValue": 24,
+        "contractVersion": "v2",
+        "qualityHint": "reported"
+      }
+    },
+    {
+      "envelopeId": "env-006",
+      "messageId": "msg-006",
+      "deviceId": "remote-exam-handoff-device-3",
+      "deviceEpoch": "epoch-3",
+      "reportedBy": "actor-3",
+      "operation": "video_segment",
+      "sequence": 6,
+      "observedAt": "2026-12-02T09:25:00.000Z",
+      "receivedAt": "2026-12-02T09:25:05.000Z",
+      "payload": {
+        "syntheticValue": 25,
+        "contractVersion": "v2",
+        "qualityHint": "review"
+      }
+    },
+    {
+      "envelopeId": "env-007",
+      "messageId": "msg-003",
+      "deviceId": "remote-exam-handoff-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "audio_segment",
+      "sequence": 7,
+      "observedAt": "2026-12-02T09:30:00.000Z",
+      "receivedAt": "2026-12-02T10:33:05.000Z",
+      "payload": {
+        "syntheticValue": 26,
+        "contractVersion": "v2",
+        "qualityHint": "reported"
+      }
+    },
+    {
+      "envelopeId": "env-008",
+      "messageId": "msg-008",
+      "deviceId": "remote-exam-handoff-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "device_reading",
+      "sequence": 8,
+      "observedAt": "2026-12-02T09:35:00.000Z",
+      "receivedAt": "2026-12-02T09:35:05.000Z",
+      "payload": {
+        "syntheticValue": 27,
+        "contractVersion": "v2",
+        "qualityHint": "reported"
+      }
+    }
+  ],
+  "notes": [
+    "媒体与外设各自保留采集时钟、质量和配对代次。",
+    "所有人员、设备、时间、健康与服务数值均为本地合成。"
+  ]
+}
